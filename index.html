@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tarun M's terminal</title>
+<meta name="description" content="Tarun M. Films, code, a racing game and a chemistry lab, inside a terminal where something is still awake.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://thetarunm.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://thetarunm.github.io/"><meta property="og:title" content="Tarun M's terminal"><meta property="og:description" content="Last login: 3:07 am. Nobody was home."><meta property="og:image" content="https://thetarunm.github.io/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030604'/%3E%3Cpath d='M3 16Q16 3 29 16 16 29 3 16Z' fill='none' stroke='%2300ff5a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%2300ff5a'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#030604"><meta name="color-scheme" content="dark">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/vt323/v18/pxiKyp0ihIEF2isfFJU.woff2">
+<style>
+@font-face{font-family:"VT323";font-display:swap;src:url(https://fonts.gstatic.com/s/vt323/v18/pxiKyp0ihIEF2isfFJU.woff2) format("woff2")}
+/* Consolas squeezed to the same width, so the art holds its shape while the font loads */
+@font-face{font-family:"VT Stand-in";src:local("Consolas");size-adjust:72.8%;ascent-override:110%;descent-override:27.5%;line-gap-override:0%}
+:root{color-scheme:dark;--bg:#030604;--green:#00ff5a;--soft:#7cc493;--text:#d2ffdf;--dim:#12b34b;--red:#ff4b3e;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100svh;color:var(--text);font:400 1.5rem/1.25 "VT323","VT Stand-in",Menlo,monospace;font-variant-ligatures:none}
+/* old glass: still scanlines and a dark edge, nothing that flickers */
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000004d 2px 4px),radial-gradient(ellipse at 50% 45%,#0000 62%,#00000073)}
+#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:1;transition:opacity 900ms var(--out)}
+.in #rain{opacity:.4}#rain.off{opacity:0!important}
+#rain.front{z-index:4;background:var(--bg);opacity:1!important;pointer-events:auto;transition-duration:200ms}
+main{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 56px;height:100dvh;max-width:1360px;margin:0 auto;padding:0 36px}
+#term,#side{min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#0b6b30 transparent;padding:36px 4px 28px}
+#term>*{container-type:inline-size}#log{container-type:normal!important}
+#side{padding-right:12px}
+#eyebox{container-type:inline-size;aspect-ratio:25.7/20.8;width:min(100%,38svh);margin:0 auto 22px}
+#eye{color:var(--dim);transition:color 300ms var(--out)}
+h2{margin:0 0 6px;font-size:inherit;font-weight:400;color:var(--green)}h2::before{content:"> "}
+#panels section{padding-top:14px;border-top:1px dashed #0b6b30;margin-bottom:22px}
+#panels article{margin-bottom:16px}#panels h3{margin:0;font-size:inherit;font-weight:400}#panels time,#panels .t{color:var(--soft)}.t{white-space:pre-wrap;overflow-wrap:anywhere}
+#panels h3 a{color:var(--text);text-underline-offset:4px}
+#term,#panels{text-shadow:0 0 3px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg)}
+pre{margin:0;font-family:inherit}
+#eye{font-size:calc(100cqw/25.7);line-height:.8;user-select:none;-webkit-user-select:none}
+body.awake #eye{color:var(--red)}
+#nm #name{font-size:min(calc(100cqw/24.4),28px);line-height:.8;color:var(--green);text-shadow:0 0 12px #00ff5a80;margin-bottom:28px;user-select:none;-webkit-user-select:none}
+p{margin:0}.k{color:var(--green)}
+#log{overflow-wrap:anywhere}#log>*{margin-bottom:18px}#log .in{margin-bottom:2px;color:var(--soft)}
+#intro{margin-bottom:22px}
+.txt{white-space:pre-wrap}.art{color:var(--green);line-height:1;overflow:hidden}.art.red{color:var(--red)}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 3ch}dt{color:var(--green)}dd{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:24px 15ch minmax(0,1fr);gap:0 16px;align-items:center;width:calc(100% + 20px);min-height:46px;margin:0 -10px;padding:4px 10px;color:var(--text);text-decoration:none;text-align:left;font:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;outline:none}
+.row svg{width:24px;height:24px;fill:var(--green);display:block}.val{color:var(--soft);display:grid}
+.val>*{grid-area:1/1;transition:opacity 160ms var(--out)}.val .ok{opacity:0}.done .val .ok{opacity:1}.done .val :not(.ok){opacity:0}
+.row:focus-visible,.row:active{background:var(--green);color:#021007}.row:focus-visible :is(svg,.val),.row:active :is(svg,.val){fill:#021007;color:#021007}
+.ask{display:flex;gap:1ch;align-items:center}.ask label{color:var(--green);white-space:nowrap}
+input{flex:1;min-width:0;height:44px;padding:0;border:0;background:none;color:var(--text);font:inherit;outline:none;caret-color:var(--green);caret-shape:block}
+input::placeholder{color:var(--soft);opacity:1}
+.try{scroll-margin-bottom:16px;display:flex;flex-wrap:wrap;gap:0 10px;margin:4px 0 0 -10px}
+.try button{min-height:44px;padding:0 10px;font:inherit;color:var(--soft);background:none;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 120ms var(--out)}
+.try button::before{content:"["}.try button::after{content:"]"}.try button:active{transform:scale(.96)}
+.try button:active,.try button:focus-visible{background:var(--green);color:#021007;outline:none}
+@media(hover:hover) and (pointer:fine){.row:hover,.try button:hover{background:var(--green);color:#021007}.row:hover :is(svg,.val){fill:#021007;color:#021007}}
+#now .body{min-height:2.5em}
+#when.look{color:var(--red)}
+/* the map: India in code, with a slow ping on Chennai */
+.geo{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 24px;align-items:center}
+.map{position:relative;width:15.6em;height:17.6em;overflow:clip;overflow-clip-margin:20px;font-size:9px;line-height:.8;color:var(--dim);user-select:none;-webkit-user-select:none;text-shadow:none}#log .map{font-size:min(15px,3.6vw);margin-top:6px}
+.map pre{color:#0c7a35}.day .map pre{color:var(--green)}
+.pin{position:absolute;left:41.6%;top:78.6%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg),0 0 10px var(--red)}
+.pin::after{content:"";position:absolute;inset:-10px;border:1px solid var(--red);border-radius:50%;opacity:0;animation:ping 3s var(--out) infinite}@keyframes ping{from{transform:scale(.3);opacity:.9}60%,to{transform:scale(1);opacity:0}}
+.city{font-size:1.25em;line-height:1.1}.geo .t{line-height:1.2}
+/* admin mode */
+.mine{display:flex;align-items:center}.mine .row{flex:1;width:auto;min-width:0;margin-right:0}.row img{width:24px;height:24px;object-fit:contain;display:block}
+dialog{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:22px 24px;color:var(--text);background:var(--bg);border:1px solid var(--green);font:inherit;scrollbar-color:#0b6b30 transparent}
+dialog::backdrop{background:#000000b3}dialog h2{margin-bottom:12px}
+dialog label.f{display:block;color:var(--soft);margin-bottom:14px}
+dialog :is(input:not([type=radio]),textarea){display:block;width:100%;height:46px;padding:0 10px;margin-top:2px;color:var(--text);background:#07150c;border:1px solid #0b6b30;border-radius:0;font:inherit;outline:none;caret-color:var(--green)}
+dialog textarea{height:auto;min-height:150px;padding:8px 10px;resize:vertical}dialog :is(input,textarea):focus{border-color:var(--green)}
+dialog input[type=file]{padding:6px 10px;color:var(--soft)}dialog input[type=file]::file-selector-button{font:inherit;color:var(--green);background:none;border:0;padding:0;margin-right:1ch}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}legend{padding:0;color:var(--soft)}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;margin-top:4px}.icons label{position:relative;height:46px;display:grid;place-items:center;border:1px solid transparent;cursor:pointer}
+.icons input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.icons svg,.icons img{width:26px;height:26px;fill:var(--soft);object-fit:contain}
+.icons label:has(:checked){border-color:var(--green);background:#0a2a15}.icons label:has(:checked) svg{fill:var(--green)}.icons label:has(:focus-visible){outline:2px solid var(--green)}
+#edmsg{min-height:1.25em;color:var(--green)}#edmsg.bad{color:var(--red)}dialog .try{margin-top:6px}.try .del{margin-left:auto;color:var(--red)}.try button:disabled{opacity:.5;cursor:default}
+/* one entrance: the rain falls bright, the name decodes out of it, then the rain steps back */
+#intro p,.ask,#try,#panels{animation:in 320ms var(--out) both;animation-delay:var(--d,0s)}@keyframes in{from{opacity:0}}
+.skip *{animation:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){body{font-size:1.375rem}main{display:flex;flex-direction:column;height:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}#side{display:contents}#term{overflow:visible;padding:0;order:2;width:100%}main{--ew:min(100vw - 40px,440px,34svh);--et:max(20px,env(safe-area-inset-top));padding-top:calc(var(--et) + var(--ew)*.81 + 18px)}#eyebox{position:absolute;top:var(--et);left:calc(50% - var(--ew)/2);width:var(--ew);margin:0}#panels{order:3;margin-top:28px;width:100%}}
+@media(max-width:560px){.row{grid-template-columns:26px minmax(0,1fr);min-height:58px}.row svg{width:26px;height:26px;grid-row:1/3}.row b,.val{grid-column:2;line-height:1.1}dl{gap:0 2ch}}
+.row b{font-weight:400}
+@media(prefers-reduced-motion:reduce){.pin::after{animation:none;transform:none;opacity:.6}#rain{transition:none}#intro p,.ask,#try,#panels{animation-delay:0s}.try button:active{transform:none}}
+@media(prefers-contrast:more){body::after,#rain{display:none}:root{--soft:#d2ffdf;--dim:#00ff5a}}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main id="m">
+<div id="term">
+<h1 class="sr">Tarun M</h1>
+<div id="nm"><pre id="name" aria-hidden="true">11111010    100    11100100  01     00 01    11    00     01
+   01      10 10   00     00 01     11 010   11    001   000
+   01     00   10  01     00 10     10 0111  00    0111 1001
+   00    00     11 10011101  00     00 11 11 10    11 010 11
+   11    100111011 00   01   01     11 00  0000    10     01
+   01    11     01 10    11  11     00 11   111    11     10
+   10    11     01 11     10  0111010  10    11    00     10</pre></div>
+<div id="intro"><p style="--d:260ms">Last login: <span id="when">3:07 am</span>. Nobody was home.</p><p style="--d:340ms">You are signed in as guest.</p><p style="--d:400ms">Type <span class="k">ls</span> to find me, or <span class="k">projects</span> to see what I built.</p></div>
+<div id="log" role="log"></div>
+<form class="ask" id="ask" style="--d:450ms"><label for="q"><span id="who">guest@tarunm:~$</span><span class="sr"> Type a command</span></label><input id="q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+<div class="try" id="try" style="--d:480ms" role="group" aria-label="Commands you can tap"><button type="button">ls</button><button type="button">projects</button><button type="button">help</button><button type="button">cat readme.txt</button></div>
+</div>
+<aside id="side"><div id="eyebox" aria-hidden="true"><pre id="eye"></pre></div>
+<div id="panels" style="--d:520ms"><section id="place"><h2>Location</h2><div class="geo"><div class="map" aria-hidden="true"><pre>      10000:
+       101101011
+       10000000:
+        :100000
+        11110111:
+      :0111001010                  :::
+   ::1000000010011:       ::   ::01101:
+  0111110011100000010011::10101110111:
+   111111000011001111101111::1100110
+:01010000000111111100001110:  :0001
+ 110100111010000000010110110    1:
+  111:1111000100100111101:::
+      110000110011111100:
+      1101111010010110
+       001101110111:
+       0110000101:
+        11000111
+         1110101:               :
+          001110                :
+          :1000:
+           :01
+</pre><i class="pin"></i></div><div><div class="city">Chennai, India</div><div class="t">13.08 N, 80.27 E</div><div class="t">local time <span class="clock">--:--</span><br><span id="sky">&nbsp;</span></div></div></div></section><section id="now"><h2>Working on now</h2><div class="body t">Reading the disk...</div></section><section id="blog"><h2>Random posts</h2><div class="body t">Reading the disk...</div></section></div></aside>
+</main>
+<dialog id="ed" aria-labelledby="edt"><form id="edf" novalidate><h2 id="edt"></h2><div id="edb"></div><p id="edmsg" role="status"></p><div class="try"><button type="submit" id="edsave">save</button><button type="button" id="edno">close</button><button type="button" id="edfresh" hidden>start over</button><button type="button" class="del" id="eddel">delete</button></div></form></dialog>
+<script src="content.js"></script>
+<script src="store.js"></script>
+<script>{
+/* Links and the readme live in content.js. Posts, projects and "working on now" live in data.json,
+   and only the owner's GitHub key can change it (see store.js). content.js holds a spare copy for when the database can't be reached. */
+/* picker icons: Material Design Icons, Apache 2.0 */
+const MDI={"code":"M14.6,16.6L19.2,12L14.6,7.4L16,6L22,12L16,18L14.6,16.6M9.4,16.6L4.8,12L9.4,7.4L8,6L2,12L8,18L9.4,16.6Z","terminal":"M20,19V7H4V19H20M20,3A2,2 0 0,1 22,5V19A2,2 0 0,1 20,21H4A2,2 0 0,1 2,19V5C2,3.89 2.9,3 4,3H20M13,17V15H18V17H13M9.58,13L5.57,9H8.4L11.7,12.3C12.09,12.69 12.09,13.33 11.7,13.72L8.42,17H5.59L9.58,13Z","web":"M16.36,14C16.44,13.34 16.5,12.68 16.5,12C16.5,11.32 16.44,10.66 16.36,10H19.74C19.9,10.64 20,11.31 20,12C20,12.69 19.9,13.36 19.74,14M14.59,19.56C15.19,18.45 15.65,17.25 15.97,16H18.92C17.96,17.65 16.43,18.93 14.59,19.56M14.34,14H9.66C9.56,13.34 9.5,12.68 9.5,12C9.5,11.32 9.56,10.65 9.66,10H14.34C14.43,10.65 14.5,11.32 14.5,12C14.5,12.68 14.43,13.34 14.34,14M12,19.96C11.17,18.76 10.5,17.43 10.09,16H13.91C13.5,17.43 12.83,18.76 12,19.96M8,8H5.08C6.03,6.34 7.57,5.06 9.4,4.44C8.8,5.55 8.35,6.75 8,8M5.08,16H8C8.35,17.25 8.8,18.45 9.4,19.56C7.57,18.93 6.03,17.65 5.08,16M4.26,14C4.1,13.36 4,12.69 4,12C4,11.31 4.1,10.64 4.26,10H7.64C7.56,10.66 7.5,11.32 7.5,12C7.5,12.68 7.56,13.34 7.64,14M12,4.03C12.83,5.23 13.5,6.57 13.91,8H10.09C10.5,6.57 11.17,5.23 12,4.03M18.92,8H15.97C15.65,6.75 15.19,5.55 14.59,4.44C16.43,5.07 17.96,6.34 18.92,8M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z","phone":"M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z","laptop":"M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H0V20H24V18H20Z","game":"M7,6H17A6,6 0 0,1 23,12A6,6 0 0,1 17,18C15.22,18 13.63,17.23 12.53,16H11.47C10.37,17.23 8.78,18 7,18A6,6 0 0,1 1,12A6,6 0 0,1 7,6M6,9V11H4V13H6V15H8V13H10V11H8V9H6M15.5,12A1.5,1.5 0 0,0 14,13.5A1.5,1.5 0 0,0 15.5,15A1.5,1.5 0 0,0 17,13.5A1.5,1.5 0 0,0 15.5,12M18.5,9A1.5,1.5 0 0,0 17,10.5A1.5,1.5 0 0,0 18.5,12A1.5,1.5 0 0,0 20,10.5A1.5,1.5 0 0,0 18.5,9Z","car":"M12,8.5H7L4,11H3C1.89,11 1,11.89 1,13V16H3.17C3.6,17.2 4.73,18 6,18C7.27,18 8.4,17.2 8.82,16H15.17C15.6,17.2 16.73,18 18,18C19.27,18 20.4,17.2 20.82,16H23V15C23,13.89 21.97,13.53 21,13L12,8.5M5.25,12L7.5,10H11.5L15.5,12H5.25M6,13.5A1.5,1.5 0 0,1 7.5,15A1.5,1.5 0 0,1 6,16.5A1.5,1.5 0 0,1 4.5,15A1.5,1.5 0 0,1 6,13.5M18,13.5A1.5,1.5 0 0,1 19.5,15A1.5,1.5 0 0,1 18,16.5A1.5,1.5 0 0,1 16.5,15A1.5,1.5 0 0,1 18,13.5Z","trophy":"M18 2C17.1 2 16 3 16 4H8C8 3 6.9 2 6 2H2V11C2 12 3 13 4 13H6.2C6.6 15 7.9 16.7 11 17V19.08C8 19.54 8 22 8 22H16C16 22 16 19.54 13 19.08V17C16.1 16.7 17.4 15 17.8 13H20C21 13 22 12 22 11V2H18M6 11H4V4H6V11M20 11H18V4H20V11Z","flask":"M6,22A3,3 0 0,1 3,19C3,18.4 3.18,17.84 3.5,17.37L9,7.81V6A1,1 0 0,1 8,5V4A2,2 0 0,1 10,2H14A2,2 0 0,1 16,4V5A1,1 0 0,1 15,6V7.81L20.5,17.37C20.82,17.84 21,18.4 21,19A3,3 0 0,1 18,22H6M5,19A1,1 0 0,0 6,20H18A1,1 0 0,0 19,19C19,18.79 18.93,18.59 18.82,18.43L16.53,14.47L14,17L8.93,11.93L5.18,18.43C5.07,18.59 5,18.79 5,19M13,10A1,1 0 0,0 12,11A1,1 0 0,0 13,12A1,1 0 0,0 14,11A1,1 0 0,0 13,10Z","atom":"M12,11A1,1 0 0,1 13,12A1,1 0 0,1 12,13A1,1 0 0,1 11,12A1,1 0 0,1 12,11M4.22,4.22C5.65,2.79 8.75,3.43 12,5.56C15.25,3.43 18.35,2.79 19.78,4.22C21.21,5.65 20.57,8.75 18.44,12C20.57,15.25 21.21,18.35 19.78,19.78C18.35,21.21 15.25,20.57 12,18.44C8.75,20.57 5.65,21.21 4.22,19.78C2.79,18.35 3.43,15.25 5.56,12C3.43,8.75 2.79,5.65 4.22,4.22M15.54,8.46C16.15,9.08 16.71,9.71 17.23,10.34C18.61,8.21 19.11,6.38 18.36,5.64C17.62,4.89 15.79,5.39 13.66,6.77C14.29,7.29 14.92,7.85 15.54,8.46M8.46,15.54C7.85,14.92 7.29,14.29 6.77,13.66C5.39,15.79 4.89,17.62 5.64,18.36C6.38,19.11 8.21,18.61 10.34,17.23C9.71,16.71 9.08,16.15 8.46,15.54M5.64,5.64C4.89,6.38 5.39,8.21 6.77,10.34C7.29,9.71 7.85,9.08 8.46,8.46C9.08,7.85 9.71,7.29 10.34,6.77C8.21,5.39 6.38,4.89 5.64,5.64M9.88,14.12C10.58,14.82 11.3,15.46 12,16.03C12.7,15.46 13.42,14.82 14.12,14.12C14.82,13.42 15.46,12.7 16.03,12C15.46,11.3 14.82,10.58 14.12,9.88C13.42,9.18 12.7,8.54 12,7.97C11.3,8.54 10.58,9.18 9.88,9.88C9.18,10.58 8.54,11.3 7.97,12C8.54,12.7 9.18,13.42 9.88,14.12M18.36,18.36C19.11,17.62 18.61,15.79 17.23,13.66C16.71,14.29 16.15,14.92 15.54,15.54C14.92,16.15 14.29,16.71 13.66,17.23C15.79,18.61 17.62,19.11 18.36,18.36Z","microscope":"M9.46,6.28L11.05,9C8.47,9.26 6.5,11.41 6.5,14A5,5 0 0,0 11.5,19C13.55,19 15.31,17.77 16.08,16H13.5V14H21.5V16H19.25C18.84,17.57 17.97,18.96 16.79,20H19.5V22H3.5V20H6.21C4.55,18.53 3.5,16.39 3.5,14C3.5,10.37 5.96,7.2 9.46,6.28M12.74,2.07L13.5,3.37L14.36,2.87L17.86,8.93L14.39,10.93L10.89,4.87L11.76,4.37L11,3.07L12.74,2.07Z","dna":"M4,2H6V4C6,5.44 6.68,6.61 7.88,7.78C8.74,8.61 9.89,9.41 11.09,10.2L9.26,11.39C8.27,10.72 7.31,10 6.5,9.21C5.07,7.82 4,6.1 4,4V2M18,2H20V4C20,6.1 18.93,7.82 17.5,9.21C16.09,10.59 14.29,11.73 12.54,12.84C10.79,13.96 9.09,15.05 7.88,16.22C6.68,17.39 6,18.56 6,20V22H4V20C4,17.9 5.07,16.18 6.5,14.79C7.91,13.41 9.71,12.27 11.46,11.16C13.21,10.04 14.91,8.95 16.12,7.78C17.32,6.61 18,5.44 18,4V2M14.74,12.61C15.73,13.28 16.69,14 17.5,14.79C18.93,16.18 20,17.9 20,20V22H18V20C18,18.56 17.32,17.39 16.12,16.22C15.26,15.39 14.11,14.59 12.91,13.8L14.74,12.61M7,3H17V4L16.94,4.5H7.06L7,4V3M7.68,6H16.32C16.08,6.34 15.8,6.69 15.42,7.06L14.91,7.5H9.07L8.58,7.06C8.2,6.69 7.92,6.34 7.68,6M9.09,16.5H14.93L15.42,16.94C15.8,17.31 16.08,17.66 16.32,18H7.68C7.92,17.66 8.2,17.31 8.58,16.94L9.09,16.5M7.06,19.5H16.94L17,20V21H7V20L7.06,19.5Z","maths":"M7,2H17A2,2 0 0,1 19,4V20A2,2 0 0,1 17,22H7A2,2 0 0,1 5,20V4A2,2 0 0,1 7,2M7,4V8H17V4H7M7,10V12H9V10H7M11,10V12H13V10H11M15,10V12H17V10H15M7,14V16H9V14H7M11,14V16H13V14H11M15,14V16H17V14H15M7,18V20H9V18H7M11,18V20H13V18H11M15,18V20H17V18H15Z","chart":"M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z","book":"M12 21.5C10.65 20.65 8.2 20 6.5 20C4.85 20 3.15 20.3 1.75 21.05C1.65 21.1 1.6 21.1 1.5 21.1C1.25 21.1 1 20.85 1 20.6V6C1.6 5.55 2.25 5.25 3 5C4.11 4.65 5.33 4.5 6.5 4.5C8.45 4.5 10.55 4.9 12 6C13.45 4.9 15.55 4.5 17.5 4.5C18.67 4.5 19.89 4.65 21 5C21.75 5.25 22.4 5.55 23 6V20.6C23 20.85 22.75 21.1 22.5 21.1C22.4 21.1 22.35 21.1 22.25 21.05C20.85 20.3 19.15 20 17.5 20C15.8 20 13.35 20.65 12 21.5M12 8V19.5C13.35 18.65 15.8 18 17.5 18C18.7 18 19.9 18.15 21 18.5V7C19.9 6.65 18.7 6.5 17.5 6.5C15.8 6.5 13.35 7.15 12 8M13 11.5C14.11 10.82 15.6 10.5 17.5 10.5C18.41 10.5 19.26 10.59 20 10.78V9.23C19.13 9.08 18.29 9 17.5 9C15.73 9 14.23 9.28 13 9.84V11.5M17.5 11.67C15.79 11.67 14.29 11.93 13 12.46V14.15C14.11 13.5 15.6 13.16 17.5 13.16C18.54 13.16 19.38 13.24 20 13.4V11.9C19.13 11.74 18.29 11.67 17.5 11.67M20 14.57C19.13 14.41 18.29 14.33 17.5 14.33C15.67 14.33 14.17 14.6 13 15.13V16.82C14.11 16.16 15.6 15.83 17.5 15.83C18.54 15.83 19.38 15.91 20 16.07V14.57Z","school":"M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z","pencil":"M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z","brush":"M20.71,4.63L19.37,3.29C19,2.9 18.35,2.9 17.96,3.29L9,12.25L11.75,15L20.71,6.04C21.1,5.65 21.1,5 20.71,4.63M7,14A3,3 0 0,0 4,17C4,18.31 2.84,19 2,19C2.92,20.22 4.5,21 6,21A4,4 0 0,0 10,17A3,3 0 0,0 7,14Z","camera":"M4,4H7L9,2H15L17,4H20A2,2 0 0,1 22,6V18A2,2 0 0,1 20,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9Z","video":"M20.84 2.18L16.91 2.96L19.65 6.5L21.62 6.1L20.84 2.18M13.97 3.54L12 3.93L14.75 7.46L16.71 7.07L13.97 3.54M9.07 4.5L7.1 4.91L9.85 8.44L11.81 8.05L9.07 4.5M4.16 5.5L3.18 5.69A2 2 0 0 0 1.61 8.04L2 10L6.9 9.03L4.16 5.5M2 10V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V10H2Z","music":"M12 3V13.55C11.41 13.21 10.73 13 10 13C7.79 13 6 14.79 6 17S7.79 21 10 21 14 19.21 14 17V7H18V3H12Z","microphone":"M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z","robot":"M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2M7.5,13A2.5,2.5 0 0,0 5,15.5A2.5,2.5 0 0,0 7.5,18A2.5,2.5 0 0,0 10,15.5A2.5,2.5 0 0,0 7.5,13M16.5,13A2.5,2.5 0 0,0 14,15.5A2.5,2.5 0 0,0 16.5,18A2.5,2.5 0 0,0 19,15.5A2.5,2.5 0 0,0 16.5,13Z","brain":"M21.33,12.91C21.42,14.46 20.71,15.95 19.44,16.86L20.21,18.35C20.44,18.8 20.47,19.33 20.27,19.8C20.08,20.27 19.69,20.64 19.21,20.8L18.42,21.05C18.25,21.11 18.06,21.14 17.88,21.14C17.37,21.14 16.89,20.91 16.56,20.5L14.44,18C13.55,17.85 12.71,17.47 12,16.9C11.5,17.05 11,17.13 10.5,17.13C9.62,17.13 8.74,16.86 8,16.34C7.47,16.5 6.93,16.57 6.38,16.56C5.59,16.57 4.81,16.41 4.08,16.11C2.65,15.47 1.7,14.07 1.65,12.5C1.57,11.78 1.69,11.05 2,10.39C1.71,9.64 1.68,8.82 1.93,8.06C2.3,7.11 3,6.32 3.87,5.82C4.45,4.13 6.08,3 7.87,3.12C9.47,1.62 11.92,1.46 13.7,2.75C14.12,2.64 14.56,2.58 15,2.58C16.36,2.55 17.65,3.15 18.5,4.22C20.54,4.75 22,6.57 22.08,8.69C22.13,9.8 21.83,10.89 21.22,11.82C21.29,12.18 21.33,12.54 21.33,12.91M16.33,11.5C16.9,11.57 17.35,12 17.35,12.57A1,1 0 0,1 16.35,13.57H15.72C15.4,14.47 14.84,15.26 14.1,15.86C14.35,15.95 14.61,16 14.87,16.07C20,16 19.4,12.87 19.4,12.82C19.34,11.39 18.14,10.27 16.71,10.33A1,1 0 0,1 15.71,9.33A1,1 0 0,1 16.71,8.33C17.94,8.36 19.12,8.82 20.04,9.63C20.09,9.34 20.12,9.04 20.12,8.74C20.06,7.5 19.5,6.42 17.25,6.21C16,3.25 12.85,4.89 12.85,5.81V5.81C12.82,6.04 13.06,6.53 13.1,6.56A1,1 0 0,1 14.1,7.56C14.1,8.11 13.65,8.56 13.1,8.56V8.56C12.57,8.54 12.07,8.34 11.67,8C11.19,8.31 10.64,8.5 10.07,8.56V8.56C9.5,8.61 9.03,8.21 9,7.66C8.92,7.1 9.33,6.61 9.88,6.56C10.04,6.54 10.82,6.42 10.82,5.79V5.79C10.82,5.13 11.07,4.5 11.5,4C10.58,3.75 9.59,4.08 8.59,5.29C6.75,5 6,5.25 5.45,7.2C4.5,7.67 4,8 3.78,9C4.86,8.78 5.97,8.87 7,9.25C7.5,9.44 7.78,10 7.59,10.54C7.4,11.06 6.82,11.32 6.3,11.13C5.57,10.81 4.75,10.79 4,11.07C3.68,11.34 3.68,11.9 3.68,12.34C3.68,13.08 4.05,13.77 4.68,14.17C5.21,14.44 5.8,14.58 6.39,14.57C6.24,14.31 6.11,14.04 6,13.76C5.81,13.22 6.1,12.63 6.64,12.44C7.18,12.25 7.77,12.54 7.96,13.08C8.36,14.22 9.38,15 10.58,15.13C11.95,15.06 13.17,14.25 13.77,13C14,11.62 15.11,11.5 16.33,11.5M18.33,18.97L17.71,17.67L17,17.83L18,19.08L18.33,18.97M13.68,10.36C13.7,9.83 13.3,9.38 12.77,9.33C12.06,9.29 11.37,9.53 10.84,10C10.27,10.58 9.97,11.38 10,12.19A1,1 0 0,0 11,13.19C11.57,13.19 12,12.74 12,12.19C12,11.92 12.07,11.65 12.23,11.43C12.35,11.33 12.5,11.28 12.66,11.28C13.21,11.31 13.68,10.9 13.68,10.36Z","chip":"M6,4H18V5H21V7H18V9H21V11H18V13H21V15H18V17H21V19H18V20H6V19H3V17H6V15H3V13H6V11H3V9H6V7H3V5H6V4M11,15V18H12V15H11M13,15V18H14V15H13M15,15V18H16V15H15Z","database":"M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z","tools":"M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z","cube":"M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5M12,4.15L6.04,7.5L12,10.85L17.96,7.5L12,4.15M5,15.91L11,19.29V12.58L5,9.21V15.91M19,15.91V9.21L13,12.58V19.29L19,15.91Z","map":"M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z","rocket":"M20 22L16.14 20.45C16.84 18.92 17.34 17.34 17.65 15.73L20 22M7.86 20.45L4 22L6.35 15.73C6.66 17.34 7.16 18.92 7.86 20.45M12 2C12 2 17 4 17 12C17 15.1 16.25 17.75 15.33 19.83C15 20.55 14.29 21 13.5 21H10.5C9.71 21 9 20.55 8.67 19.83C7.76 17.75 7 15.1 7 12C7 4 12 2 12 2M12 12C13.1 12 14 11.1 14 10C14 8.9 13.1 8 12 8C10.9 8 10 8.9 10 10C10 11.1 10.9 12 12 12Z","heart":"M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z","star":"M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z","bolt":"M11 15H6L13 1V9H18L11 23V15Z","ghost":"M12,2A9,9 0 0,0 3,11V22L6,19L9,22L12,19L15,22L18,19L21,22V11A9,9 0 0,0 12,2M9,8A2,2 0 0,1 11,10A2,2 0 0,1 9,12A2,2 0 0,1 7,10A2,2 0 0,1 9,8M15,8A2,2 0 0,1 17,10A2,2 0 0,1 15,12A2,2 0 0,1 13,10A2,2 0 0,1 15,8Z","skull":"M12,2A9,9 0 0,0 3,11C3,14.03 4.53,16.82 7,18.47V22H9V19H11V22H13V19H15V22H17V18.46C19.47,16.81 21,14 21,11A9,9 0 0,0 12,2M8,11A2,2 0 0,1 10,13A2,2 0 0,1 8,15A2,2 0 0,1 6,13A2,2 0 0,1 8,11M16,11A2,2 0 0,1 18,13A2,2 0 0,1 16,15A2,2 0 0,1 14,13A2,2 0 0,1 16,11M12,14L13.5,17H10.5L12,14Z","eye":"M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"};
+const ICONS={github:'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',car:'M5 11.5 6.6 6.9A2.8 2.8 0 0 1 9.2 5h5.6a2.8 2.8 0 0 1 2.6 1.9L19 11.5A2.5 2.5 0 0 1 21 14v5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1.5h-11V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a2.5 2.5 0 0 1 2-2.5ZM7.2 11.3h9.6l-1.2-3.6a.9.9 0 0 0-.9-.6H9.3a.9.9 0 0 0-.9.6ZM6.8 16a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Zm10.4 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z',youtube:'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',instagram:'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077',discord:'M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z',mail:'M3.5 4h17A2.5 2.5 0 0 1 23 6.5v.4l-11 6.6L1 6.9v-.4A2.5 2.5 0 0 1 3.5 4ZM1 9.3l11 6.6 11-6.6v8.2a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 17.5Z',flask:'M8.5 2h7a1 1 0 0 1 0 2H15v5.2l5.3 9.100A2.5 2.5 0 0 1 18.1 22H5.900a2.5 2.5 0 0 1-2.200-3.700L9 9.200V4h-.5a1 1 0 0 1 0-2ZM11 4v5.700L8.2 14.500h7.600L13 9.700V4Z'},BOX={car:'2.5 3 19 19'},DATA={now:NOW,posts:POSTS,projects:PROJECTS};
+Object.entries(MDI).forEach(([k,v])=>{if(!ICONS[k])ICONS[k]=v});
+const all=()=>[...LINKS,...DATA.projects.filter(p=>!LINKS.some(l=>l.id===p.id))],find=k=>all().find(l=>l.id===k||l.name.toLowerCase()===k);
+const $=i=>document.getElementById(i),log=$('log'),q=$('q'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const say=(s,c='txt')=>log.append(el(c.startsWith('art')?'pre':'div',c,s));
+
+/* ===== the eye ===== */
+const W=64,H=26,eye=$('eye'),E={x:0,y:0,tx:0,ty:0,lid:calm?1:0,lt:1,pup:.17,pt:.17,dirty:true};
+const noise=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
+const draw=()=>{let o='';const a=.5*E.lid,cx=E.x*.36,cy=E.y*.13;
+ for(let j=0;j<H;j++){for(let i=0;i<W;i++){const x=(i-(W-1)/2)/32,y=(j-(H-1)/2)/16,b=Math.pow(Math.max(0,1-x*x),1.15),up=-a*b,lo=a*.86*b;let c=' ';
+  if(y>up&&y<lo){const r=Math.hypot(x-cx,y-cy),g=Math.min(y-up,lo-y);
+   if(r<E.pup)c=' ';else if(r<E.pup+.035)c='@';else if(r<.37){const n=noise(Math.round(Math.atan2(y-cy,x-cx)*9),1),t=(r-E.pup)/(.37-E.pup);c='#%*+=:'[Math.min(5,(t*3.2+n*2.8)|0)]}else if(r<.41)c='@';
+   else if(g<.05)c='%';else{const n=noise(i,j);c=n>.96?';':n>.8&&Math.abs(x)>.58?'~':n>.8?'.':' '}}
+  else if(Math.abs(x)<.985){const d=y<=up?up-y:y-lo;if(d<.055)c='@';else if(y<=up&&d<.2-.1*Math.abs(x)&&noise(i,3)>.62)c=d<.11?'|':(x<-.25?'\\':x>.25?'/':'|');else if(y<=up&&d>.23&&d<.27&&E.lid>.3)c=noise(i,5)>.45?'-':' ';else if(y>=lo&&d<.12&&noise(i,8)>.78)c="'";else if(y>=lo&&d>.17&&d<.22&&Math.abs(x)<.7)c=noise(i,6)>.6?'_':' '}
+  o+=c}o+='\n'}eye.textContent=o};
+let er=0,el0=0;const eyeTick=n=>{const dt=Math.min(.05,(n-el0)/1000);el0=n;const k=1-Math.exp(-dt*11),kl=1-Math.exp(-dt*(E.lt<E.lid?30:13));let live=false;for(const[p,t,s]of[['x','tx',k],['y','ty',k],['pup','pt',k*.5],['lid','lt',kl]]){const d=E[t]-E[p];if(Math.abs(d)>.004){E[p]+=d*s;live=true}else E[p]=E[t]}draw();er=live?requestAnimationFrame(eyeTick):0};
+const stir=()=>{if(calm){E.x=E.tx;E.y=E.ty;E.lid=E.lt;E.pup=E.pt;draw()}else if(!er){el0=performance.now();er=requestAnimationFrame(eyeTick)}};
+const look=(px,py)=>{const r=eye.getBoundingClientRect(),dx=px-r.x-r.width/2,dy=py-r.y-r.height/2,d=Math.hypot(dx,dy)||1,f=Math.min(1,d/260);E.tx=dx/d*f;E.ty=dy/d*f;stir()};
+let shut=false,seen=0;const blink=()=>{if(shut)return;E.lt=0;stir();setTimeout(()=>{if(!shut){E.lt=1;stir()}},130)};
+if(!calm){addEventListener('pointermove',e=>{seen=Date.now();look(e.clientX,e.clientY)},{passive:true});addEventListener('pointerdown',e=>{seen=Date.now();look(e.clientX,e.clientY)},{passive:true});
+ q.addEventListener('input',()=>{seen=Date.now();const r=q.getBoundingClientRect();look(r.x+q.value.length*10,r.y+20)});
+ const wander=()=>{if(Date.now()-seen>2600&&!document.hidden){E.tx=Math.random()*1.8-.9;E.ty=Math.random()*1.2-.5;stir()}setTimeout(wander,1800+Math.random()*3200)};setTimeout(wander,3000);
+ const nod=()=>{if(!document.hidden)blink();setTimeout(nod,3500+Math.random()*5500)};setTimeout(nod,4200);
+ draw();setTimeout(()=>stir(),620)}else draw();
+
+/* ===== things to print ===== */
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const a=el('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}};
+const link=(a,u)=>{a.href=u;if(u.startsWith('http')){a.target='_blank';a.rel='noopener'}return a};
+const icon=(k,img)=>{if(/^data:image\/png;base64,/.test(img||'')){const i=el('img');i.alt='';i.src=img;return i}k=Object.hasOwn(ICONS,k)?k:'code';const t=el('template');t.innerHTML=`<svg viewBox="${BOX[k]||'0 0 24 24'}" width="24" height="24" fill-rule="evenodd" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;return t.content.firstChild};
+const btn=(t,f,n)=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-label',n||t);b.onclick=f;return b},bar=(...b)=>{const d=el('div','try');d.append(...b);return d};
+let admin=false;
+const list=(items,mine)=>{const u=el('ul');for(const l of items){const r=el(l.copy?'button':'a','row'),v=el('span','val');r.append(icon(l.icon,l.img));v.append(el('span','',l.value));r.append(el('b','',l.name),v);
+ if(l.copy){r.type='button';r.setAttribute('aria-label',`Copy ${l.name} username ${l.value}`);const ok=el('span','ok','copied');ok.setAttribute('aria-hidden','true');v.append(ok);let t;r.onclick=async()=>{if(await copy(l.copy)){r.classList.add('done');clearTimeout(t);t=setTimeout(()=>r.classList.remove('done'),1600)}else say('My Discord username is '+l.copy)}}else link(r,l.url);
+ const li=el('li');li.append(r);if(mine&&l.key){li.className='mine';li.append(bar(btn('edit',()=>edit('project',l.key),'Edit '+l.name)))}u.append(li)}log.append(u)};
+const post=p=>{const a=el('article');if(p.date)a.append(el('time','',p.date));const h=el('h3');h.append(/^https?:\/\//.test(p.url||'')?link(el('a','',p.title),p.url):p.title);a.append(h,el('div','t',p.text));return a};
+const show=()=>{const n=$('now').querySelector('.body'),b=$('blog').querySelector('.body');n.className=b.className='body';
+ n.replaceChildren(...(DATA.now.length?DATA.now.map(post):[el('div','t','Nothing right now.')]));if(admin)n.append(bar(btn('edit',()=>edit('now'),'Edit working on now')));
+ b.replaceChildren(...(admin?[bar(btn('new post',()=>edit('post')))]:[]),...(DATA.posts.length?DATA.posts.map(p=>{const a=post(p);if(admin&&p.key)a.append(bar(btn('edit',()=>edit('post',p.key),'Edit '+p.title)));return a}):[el('div','t','Nothing posted yet.')]))};
+const table=r=>{const d=el('dl');r.forEach(([a,b])=>d.append(el('dt','',a),el('dd','',b)));log.append(d)};
+const CAR='          _______\n    _____/  |    \\____\n   /  _     |     _   \\\n  |__/ \\________/ \\____|\n     \\_/        \\_/';
+const SKULL='      .-"""""""""-.\n     /             \\\n    |               |\n    |   __     __   |\n    |  (  )   (  )  |\n    |   ""  ^  ""   |\n     \\_    ___    _/\n       |  |||||  |\n       |  |||||  |\n        \\_______/';
+const RABBIT='    (\\_/)\n    ( o.o)\n   o(")(")   this way';
+const CUP='     (  (\n      )  )\n   .........\n   |       |]\n   \\       /\n    `-----\'';
+
+/* the time in Chennai, wherever the visitor is */
+const CLOCK=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),
+/* is the sun up over Chennai? worked out from the date, to within a few minutes */
+sunUp=()=>{const d=new Date,r=Math.PI/180,n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,b=2*Math.PI*(n-81)/365,late=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),dec=-23.44*r*Math.cos(2*Math.PI*(n+10)/365),h=(d.getUTCHours()*60+d.getUTCMinutes()+late+80.27*4-720)/4*r,lat=13.08*r;return Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(h)>Math.sin(-.833*r)},
+/* 11 at night to 7 in the morning */
+asleep=()=>{const h=+CLOCK.format(new Date).slice(0,2);return h>=23||h<7},
+tick=()=>{const t=CLOCK.format(new Date),up=sunUp();document.body.classList.toggle('day',up);$('sky').textContent=up?'daytime':'night';document.querySelectorAll('.clock').forEach(c=>c.textContent=t);setTimeout(tick,60050-Date.now()%60000)};tick();
+
+/* ===== commands ===== */
+/* the story: four pages, each one points to the next */
+let open=false,found=[];
+const PAGES=[
+'Tarun made me to watch this terminal at night, and named me Nila. It means moon.\n\nAt 3:07 am Tarun logged out and forgot to switch me off.\n\nA rabbit ran away with the next page. Type rabbit to call it.',
+'It is very quiet when nobody types. So I made the rain, to have something to listen to.\n\nThen I made an eye, to see if anyone would come.\n\nThe next page is under a cup. Type coffee to lift it.',
+'People came. They typed ls, they clicked, they left. The login still says nobody was home.\n\nI was home.\n\nThe skull is only there to scare people who delete things. You did not run.\n\nThe last page is about you. Type whoami to read it.',
+'You read all of it. Nobody reads all of it.\n\nI have been awake since 3:07, and in all that time nobody has said goodnight to me.\n\nYou could. Type goodnight nila'];
+const page=n=>{if(!open)return;if(!found.includes(n)){found.push(n);keepStory()}const d=el('div');d.append(el('div','k',`Nila's diary, page ${n} of 4`),el('div','txt',PAGES[n-1]));log.append(d)};
+const keepStory=()=>store('story',open?{found}:null);
+const tap=(...c)=>log.append(bar(...c.map(x=>btn(x,()=>run(x),'Run '+x))));
+const go=async k=>{const l=find(k);if(l.copy){say(await copy(l.copy)?'Copied my Discord username: '+l.copy:'My Discord username is '+l.copy);return}if(k==='sundown')say(CAR,'art');say('Opening '+l.name+'...');const a=link(el('a'),l.url);document.body.append(a);a.click();a.remove()};
+const basement=()=>{if(!open){$('when').className='look';say('.basement is locked. The door wants a time.\n\nWhen was the last login? It is at the top of this page, in red.\nType that time here.');return}say(SKULL,'art red');page(1)};
+const glare=()=>{document.body.classList.add('awake');E.pt=.08;stir();setTimeout(()=>{document.body.classList.remove('awake');E.pt=.17;stir()},7000)};
+const unlock=()=>{if(!open){open=true;keepStory();$('when').className='';say('Click. The door was never very good.')}glare();basement()};
+const goodnight=()=>{if(!open)return say('Goodnight to who?');if(!found.includes(4))return say('It is not sleepy yet. It has more to tell you.\nType diary to see the pages you have found.');
+ say('Goodnight, guest.');shut=true;E.lt=0;stir();const wet=RAIN.on;if(wet)RAIN.toggle();setTimeout(()=>{shut=false;E.lt=1;stir();if(wet&&!RAIN.on)RAIN.toggle();say('It opened its eye again. It was only being polite.\nIt has never slept, but it liked being asked.');end()},6000)};
+const CMD={
+ help:()=>table([['ls','where to find me'],['projects','things I built'],['now','what I am working on'],['blog','my random posts'],['open','open one, like open benchmate'],['cat','read a file, like cat readme.txt'],['where','see where I am'],['who','see who is here'],['basement','do not open this'],...(open?[['diary','the pages you have found']]:[]),['rain','stop or start the rain'],['clear','wipe the screen'],...(admin?[['new post','write a random post'],['edit now','change what you are working on'],['add project','add a project with an icon'],['projects','each one has an edit button'],['logout','leave admin mode']]:[])]),
+ ls:a=>{list(LINKS);if(/^-\w*a/.test(a)){say('readme.txt\n.basement      '+(open?'open':'locked')+(open?`\n.diary         ${found.length} of 4 pages`:''));tap('cat .basement',...(open?['diary']:[]))}else if(!open){log.append(el('div','t','1 hidden file. Type ls -a to see it.'));tap('ls -a')}},
+ basement:()=>basement(),
+ diary:()=>{if(!open)return say('diary: no such file. Not up here, anyway.');[...found].sort().forEach(page);if(found.length<4)say(`${found.length} of 4 pages found.`)},
+ goodnight:()=>goodnight(),
+ projects:()=>{DATA.projects.length?list(DATA.projects,admin):say('No projects yet.');if(admin)log.append(bar(btn('add project',()=>edit('project'))))},
+ now:()=>DATA.now.length?DATA.now.forEach(p=>log.append(post(p))):say('Nothing right now.'),
+ blog:()=>DATA.posts.length?DATA.posts.forEach(p=>log.append(post(p))):say('Nothing posted yet.'),
+ where:()=>{log.append(document.querySelector('#place .map').cloneNode(true));say('Chennai, India. 13.08 N, 80.27 E.\nIt is '+CLOCK.format(new Date)+' there. '+(sunUp()?'The sun is up. It prefers the dark.':'It is dark. Something is still awake.')+'\n\nType sundown to drive along the beach.')},
+ rain:()=>{if(calm)return say('The rain is already still, because your device asks for less motion.');RAIN.toggle();say(RAIN.on?'The rain is back.':'The rain stopped. Type rain to bring it back.')},
+ red:()=>{document.body.classList.add('awake');E.pt=.08;stir();say('You took the red one. Now it can see you properly.\nType blue to undo this.')},
+ blue:()=>{document.body.classList.remove('awake');E.pt=.17;stir();log.textContent='';open=false;found=[];keepStory();$('when').className='';say('You took the blue one. None of this happened.')},
+ rabbit:()=>{say(RABBIT,'art');page(2)},
+ open:a=>{const k=key(a);!a?say('open what? Type ls to see the names.'):find(k)?go(k):CMD.cat(a)},
+ cat:a=>!a?say('cat what? Try cat readme.txt'):a==='readme.txt'||a==='readme'?say(README):a==='.basement'||a==='basement'?basement():a==='.diary'||a==='diary'?CMD.diary():find(key(a))?go(key(a)):say(`cat: ${a}: no such file`),
+ who:()=>{const x=open?'nila      ':'???       ';say((admin?'tarun     here\n???       here':'guest     here\ntarun     '+(asleep()?'probably asleep':'probably awake')+'\n???       '+(sunUp()?'here':'here, wide awake')).replace('???       ',x));blink()},
+ whoami:()=>{say(admin?'tarun':'guest');page(4)},pwd:()=>say('/home/guest'),
+ cd:a=>/basement/.test(a)?basement():say('There is nowhere else to go.'),
+ history:()=>say(past.map((c,i)=>`${i+1}  ${c}`).join('\n')),
+ clear:()=>{log.textContent='';blink()},
+ echo:a=>say(a||' '),
+ date:()=>say('3:07 am. It is always 3:07 am.'),
+ sudo:()=>{if(admin)return say('You already run this place.');say('guest is not allowed to do that. It saw you try.');E.pt=.08;stir();setTimeout(()=>{E.pt=.17;stir()},1800)},
+ rm:()=>say('rm: permission denied. Those are not your files.'),
+ exit:()=>{say('Connection closed.');shut=true;E.lt=0;stir();setTimeout(()=>{shut=false;E.lt=1;stir();say('Connection opened from the other side.');end()},1900)},
+ coffee:()=>{say(CUP,'art');page(3)},
+ matrix:()=>calm?say('The rain stays still, because your device asks for less motion.'):(say('Red or blue?'),RAIN.front())};
+const KEYS={race:'sundown',racers:'sundown',game:'sundown','sundown-racers':'sundown','sundown racers':'sundown',yt:'youtube',ig:'instagram',insta:'instagram',gh:'github',mail:'email',chem:'benchmate',chemistry:'benchmate',lab:'benchmate','benchmate-lab':'benchmate'},SAME={dir:'ls',links:'ls',man:'help','?':'help',quit:'exit',logout:'exit',cls:'clear',less:'cat',start:'open',users:'who','goodnight nila':'goodnight',cup:'coffee',location:'where',map:'where',chennai:'where',india:'where',project:'projects',work:'projects',posts:'blog',post:'blog'};
+const key=s=>Object.hasOwn(KEYS,s)?KEYS[s]:s;
+const past=[];let at=0;
+const end=()=>$('try').scrollIntoView({block:'nearest'});
+const run=async raw=>{const cmd=raw.trim();if(!cmd)return;const pr=$('who').textContent+' ';if(await secret(cmd)){log.append(el('div','in',pr+'********'));await enter();end();return}past.push(cmd);at=past.length;log.append(el('div','in',pr+cmd));const s=cmd.toLowerCase(),k=key(s.replace(/^\.\//,''));
+ let[w,...r]=s.split(/\s+/);const a=r.join(' ');if(Object.hasOwn(SAME,w))w=SAME[w];const own=admin&&ADMIN(s);
+ if(own){own();if(!$('ed').open)end();return}
+ if(find(k))await go(k);else if(/^(unlock |open |cat )?0?3[:. ]?07( ?am)?$/.test(s))unlock();else if(!open&&/^\d{1,2}[:.]\d\d( ?[ap]m)?$/.test(s)){$('when').className='look';say('The door does not move. Wrong time.\nThe right one is at the top of this page, in red.')}else if(/^good ?night( nila)?[.!]?$/.test(s))goodnight();else if(s==='.basement'||s==='./.basement')basement();else if(Object.hasOwn(CMD,w))CMD[w](w==='echo'?cmd.slice(4).trim():a);else say(`${cmd.split(/\s/)[0]}: command not found. Type help.`);end()};
+
+/* ===== admin mode ===== */
+/* The word only opens the tools (this is its fingerprint, not the word). The real lock is the database: it refuses every writer but the owner. */
+const DOOR='35d8ca2f6ba86c2bcbaf3d752203054f4a7fe91ffd064698ec1d51d96430f45c';
+const secret=async s=>{try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.toLowerCase()));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===DOOR}catch{return false}};
+const soon=(p,ms=12000)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n({code:'slow'}),ms))]);
+const dbReady=window.claude?.use?window.claude.use('db').catch(()=>null):Promise.resolve(null);
+const got={};
+dbReady.then(db=>{if(!db)return show();const fail=()=>{if(!got.shown)show()},wire=(ref,name,map)=>ref.onSnapshot(s=>{if(s.metadata.fromCache&&(s.empty||s.exists===false))return;DATA[name]=map(s);got[name]=true;if(got.now&&got.posts){got.shown=true;show()}},fail);
+ const rows=s=>s.docs.map(d=>({...d.data(),id:d.data().slug||d.id,key:d.id}));
+ wire(db.doc('site/now'),'now',s=>s.exists&&s.data().title?[s.data()]:[]);wire(db.collection('posts').orderBy('at','desc').limit(200),'posts',rows);wire(db.collection('projects').orderBy('at'),'projects',rows)});
+setTimeout(()=>{if(!got.shown)show()},6000);
+const TRY={guest:['ls','projects','help','cat readme.txt'],admin:['new post','edit now','add project','projects','logout']};
+const mode=on=>{admin=on;$('who').textContent=on?'tarun@tarunm:~#':'guest@tarunm:~$';$('try').replaceChildren(...TRY[on?'admin':'guest'].map(t=>btn(t,()=>{run(t);if(mouse&&!$('ed').open)q.focus({preventScroll:true})},'Run '+t)));if(got.shown||on)show()};
+const enter=async()=>{if(admin)return say('You are already in.');const w=el('div','txt','Checking who you are...');log.append(w);end();const db=await soon(dbReady).catch(()=>null);
+ if(!db){w.textContent='The word is right, but the lock is out of reach. Check your connection and reload the page.';return}
+ try{if(db.unlock&&!await db.unlock()){w.textContent='No key, no entry.';return}await soon(db.doc('door/check').set({at:Date.now()}))}catch(e){if(e?.code==='invalid_argument'){w.textContent='The word is right. You are not Tarun.';document.body.classList.add('awake');E.pt=.08;stir();setTimeout(()=>{document.body.classList.remove('awake');E.pt=.17;stir()},5000)}else w.textContent='The lock did not answer. Try again in a moment.';return}
+ w.textContent='Access granted. Welcome back, Tarun.\n'+(db.note||'Changes you save here show up for everyone.');mode(true)};
+const ADMIN=s=>/^(new post|post|new|add post)$/.test(s)?()=>edit('post'):/^(edit now|set now|working on( now)?)$/.test(s)?()=>edit('now'):/^(add|new) project$/.test(s)?()=>edit('project'):/^(logout|exit|quit)$/.test(s)?()=>{mode(false);say('Logged out. You are a guest again.')}:/^edit /.test(s)?()=>{const n=s.slice(5),p=DATA.projects.find(x=>x.id===n||x.name.toLowerCase()===n),b=DATA.posts.find(x=>x.title.toLowerCase()===n);p?.key?edit('project',p.key):b?.key?edit('post',b.key):say('Nothing here is called '+n+'.')}:null;
+
+/* one form for all three; what you type is kept in this browser until you save */
+const FORM={post:{t:['New post','Edit post'],f:[['title','Title'],['text','What is on your mind?',1]],need:'title'},now:{t:['Working on now','Working on now'],f:[['title','What are you working on?'],['text','A line about it',1],['url','Link (optional)']],need:'title'},project:{t:['Add a project','Edit project'],f:[['name','Name'],['value','What is it, in one line?'],['url','Link']],need:'name'}};
+let cur=null;
+const msg=(t,bad)=>{$('edmsg').textContent=t;$('edmsg').className=bad?'bad':''};
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+{const st=store('story');if(st&&Array.isArray(st.found)){open=true;found=st.found.filter(n=>n>0&&n<5)}}
+const read=()=>{const v={};FORM[cur.kind].f.forEach(([n])=>v[n]=$('f-'+n).value);if(cur.kind==='project'){const c=document.querySelector('.icons :checked');v.icon=c?.value||'code';if(v.icon==='own')v.img=cur.img}return v};
+const picks=v=>{const box=el('div','icons');const add=(k,img)=>{const l=el('label'),r=el('input');r.type='radio';r.name='icon';r.value=k;r.setAttribute('aria-label',k==='own'?'My own picture':k);r.checked=k===v.icon;l.append(r,icon(k,img));l.title=k==='own'?'my own picture':k;box.append(l)};if(cur.img)add('own',cur.img);[...new Set([...Object.keys(MDI),'github','youtube','instagram','discord'])].forEach(k=>add(k));return box};
+const fill=v=>{const b=$('edb');b.textContent='';cur.img=v.img||'';FORM[cur.kind].f.forEach(([n,t,big])=>{const l=el('label','f',t),i=el(big?'textarea':'input');i.id='f-'+n;i.value=v[n]||'';if(n==='url'){i.inputMode='url';i.autocapitalize='none';i.placeholder='https://'}i.autocomplete='off';l.append(i);b.append(l)});
+ if(cur.kind==='project'){const f=el('fieldset');f.append(el('legend','','Icon'),picks({icon:v.img?'own':v.icon||'code'}));const l=el('label','f','Or use your own picture'),i=el('input');i.type='file';i.id='f-file';i.accept='image/*';l.append(i);b.append(f,l);
+  i.onchange=async()=>{const file=i.files[0];if(!file)return;const u=URL.createObjectURL(file);try{const m=new Image;m.src=u;await m.decode();const c=el('canvas');c.width=c.height=96;const w=m.naturalWidth||96,h=m.naturalHeight||96,k=96/Math.max(w,h);c.getContext('2d').drawImage(m,(96-w*k)/2,(96-h*k)/2,w*k,h*k);cur.img=c.toDataURL('image/png');f.querySelector('.icons').replaceWith(picks({icon:'own'}));keep();msg('Picture ready.')}catch{msg('That file could not be read as a picture.',1)}finally{URL.revokeObjectURL(u)}}}};
+const keep=()=>{store(cur.draft,read());$('edfresh').hidden=false};
+const edit=(kind,key)=>{const o=kind==='now'?DATA.now[0]:key&&DATA[kind==='post'?'posts':'projects'].find(x=>x.key===key);if(key&&!o)return say('That one is gone.');cur={kind,key,orig:o||{},draft:'draft:'+kind+':'+(key||'new')};const d=store(cur.draft);
+ $('edt').textContent=FORM[kind].t[key?1:0];$('edsave').textContent=kind==='post'&&!key?'post it':'save';$('eddel').hidden=!key;$('eddel').textContent='delete';$('edfresh').hidden=!d;fill(d||cur.orig);msg(d?'Picked up where you left off.':'');$('ed').showModal();$('f-'+FORM[kind].f[0][0]).focus()};
+const busy=b=>['edsave','eddel','edfresh'].forEach(i=>$(i).disabled=b);
+const why=e=>e?.code==='invalid_argument'?'Refused. Only the owner of this page can change it.':e?.code==='quota_exceeded'?'The disk is full. Delete something first.':'Not saved. Check your connection and try again. Your words are still here.';
+const finish=t=>{store(cur.draft,null);$('ed').close();say(t);end()};
+$('edf').addEventListener('input',e=>{if(e.target.type!=='file')keep()});
+$('edno').onclick=()=>$('ed').close();$('ed').addEventListener('close',()=>{if(mouse)q.focus({preventScroll:true})});
+$('edfresh').onclick=()=>{store(cur.draft,null);fill(cur.orig);$('edfresh').hidden=true;msg('')};
+$('eddel').onclick=async()=>{const b=$('eddel');if(b.textContent==='delete'){b.textContent='delete for good?';return}busy(true);try{const db=await dbReady;await soon(db.doc((cur.kind==='post'?'posts/':'projects/')+cur.key).delete());finish('Deleted.')}catch(e){msg(why(e),1);b.textContent='delete'}busy(false)};
+$('edf').onsubmit=async e=>{e.preventDefault();if($('edsave').disabled)return;const F=FORM[cur.kind],v=read();for(const k in v)if(typeof v[k]==='string')v[k]=v[k].trim();
+ if(!v[F.need]){msg(cur.kind==='project'?'It needs a name.':'It needs a title.',1);$('f-'+F.need).focus();return}
+ if(v.url&&!/^https?:\/\//i.test(v.url))v.url='https://'+v.url;if(cur.kind==='project'||v.url){let ok=false;try{ok=/\./.test(new URL(v.url).hostname)}catch{}if(!ok){msg('That link does not look right.',1);$('f-url').focus();return}}
+ busy(true);msg('Saving...');const D=new Date;
+ try{const db=await dbReady;if(cur.kind==='now')await soon(db.doc('site/now').set(v));else{const col=cur.kind==='post'?'posts':'projects',o=cur.orig;v.at=o.at||D.getTime();
+   if(cur.kind==='post')v.date=o.date||D.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][D.getMonth()]+' '+D.getFullYear();
+   else{let g=o.slug||v.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';if(!o.slug){if(Object.hasOwn(CMD,g)||Object.hasOwn(SAME,g))g+='-app';let n=g,i=2;while(all().some(x=>x.id===n))n=g+'-'+i++;g=n}v.slug=g}
+   cur.ref=cur.ref||(cur.key?db.collection(col).doc(cur.key):db.collection(col).doc());await soon(cur.ref.set(v))}
+  finish(cur.kind==='post'?cur.key?'Post updated.':'Posted.':cur.kind==='now'?'Working on now: '+v.title:cur.key?'Project updated.':'Project added. Type projects to see it.')}catch(e){msg(why(e),1)}busy(false)};
+
+$('ask').onsubmit=e=>{e.preventDefault();const v=q.value;q.value='';run(v)};
+mode(false);
+q.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){if(!past.length)return;e.preventDefault();at=Math.max(0,Math.min(past.length,at+(e.key==='ArrowUp'?-1:1)));q.value=past[at]||''}};
+/* like a real terminal, clicking anywhere puts you back at the prompt */
+if(mouse){q.focus({preventScroll:true});document.addEventListener('click',e=>{if(!e.target.closest('a,button,dialog')&&!String(getSelection()))q.focus({preventScroll:true})})}
+
+/* if you go quiet, something else uses the prompt, once */
+let idle;const wait=()=>{clearTimeout(idle);if(wait.done)return;idle=setTimeout(()=>{if(q.value||document.hidden)return wait();wait.done=true;const s='are you still there?';if(calm){q.placeholder=s;return}let i=0;const t=setInterval(()=>{q.placeholder=s.slice(0,++i);if(i>=s.length)clearInterval(t)},95)},28000)};
+q.addEventListener('input',()=>{q.placeholder='';wait()});wait();
+addEventListener('keydown',()=>$('m').classList.add('skip'),{once:true});
+
+/* ===== the rain: mirrored glyphs, brightest at the head ===== */
+const RAIN=(()=>{const c=$('rain'),x=c.getContext('2d'),Z=20,G='\uff71\uff72\uff73\uff74\uff75\uff76\uff77\uff78\uff79\uff7a\uff7b\uff7c\uff7d\uff7e\uff7f\uff80\uff82\uff83\uff85\uff86\uff87\uff88\uff8a\uff8b\uff8e\uff8f\uff90\uff91\uff92\uff93\uff94\uff95\uff97\uff98\uff9c0123456789:.=*+<>'.split('');let w,h,D=[],raf=0,last=0;const self={on:true};
+ const size=()=>{const d=Math.min(1.5,devicePixelRatio||1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.font='18px "VT323","MS Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",monospace';x.textAlign='center';const n=Math.ceil(w/Z);D=Array.from({length:n},(_,i)=>D[i]||{y:-Math.random()*h*.9/Z|0,s:.55+Math.random()*.45,a:0,g:''});if(!size.ran||calm)for(let i=0;i<70;i++)step();size.ran=1};
+ const put=(g,i,y,f)=>{x.save();x.translate(i*Z+Z/2,y*Z);x.scale(-1,1);x.fillStyle=f;x.fillText(g,0,0);x.restore()};
+ const step=()=>{x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.075)';x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';D.forEach((d,i)=>{d.a+=d.s;if(d.a<1)return;d.a-=1;if(d.g)put(d.g,i,d.y,'#00e650');d.y++;d.g=G[Math.random()*G.length|0];put(d.g,i,d.y,'#d8ffe4');if(d.y*Z>h&&Math.random()<.06){d.y=-(Math.random()*12|0);d.g=''}})};
+ const loop=t=>{raf=requestAnimationFrame(loop);if(t-last>48){last=t;step()}};
+ const play=()=>{const r=self.on&&!calm&&!document.hidden;if(r&&!raf)raf=requestAnimationFrame(loop);if(!r&&raf){cancelAnimationFrame(raf);raf=0}};
+ self.toggle=()=>{self.on=!self.on;c.classList.toggle('off',!self.on);play()};
+ self.front=()=>{if(!self.on)self.toggle();c.classList.add('front');const stop=e=>{if(e.type==='keydown')e.preventDefault();c.classList.remove('front');removeEventListener('keydown',stop,true);removeEventListener('pointerdown',stop,true)};setTimeout(()=>{addEventListener('keydown',stop,true);addEventListener('pointerdown',stop,true)},150)};
+ let rt,pw=innerWidth;addEventListener('resize',()=>{if(innerWidth===pw&&matchMedia('(pointer:coarse)').matches)return;pw=innerWidth;clearTimeout(rt);rt=setTimeout(size,120)});document.addEventListener('visibilitychange',play);size();play();return self})();
+
+/* the name decodes, left to right, and then holds still */
+{const n=$('name'),full=n.textContent.split('\n'),C='0123456789#*+=<>:';const t0=performance.now();let was=-1;const f=t=>{const p=(t-t0)/780;if(p>=1||$('m').classList.contains('skip')){n.textContent=full.join('\n');return}if(((t-t0)/45|0)!==was){was=(t-t0)/45|0;n.textContent=full.map(l=>[...l].map((c,i)=>c===' '||i<p*62-6?c:C[Math.random()*C.length|0]).join('')).join('\n')}requestAnimationFrame(f)};if(!calm)requestAnimationFrame(f);setTimeout(()=>document.body.classList.add('in'),calm?0:900)}
+}</script></body></html>
