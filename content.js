@@ -23,6 +23,9 @@ const PROJECTS = [
   { id: 'sundown', name: 'Sundown Racers', value: 'racing game you play in the browser', url: 'https://sundown-racers.onrender.com', icon: 'car' },
 ];
 
+/* "Listening to". Fill in listenbrainz, or lastfm and key, and take the word hidden off the music section in index.html, so nothing jumps while the page loads. */
+const MUSIC = { listenbrainz: '', lastfm: '', key: '' };
+
 /* What the "ls" command shows. "copy" copies the text instead of opening a page. */
 const LINKS = [
   { id: 'github', name: 'GitHub', value: 'futurefelix09', url: 'https://github.com/futurefelix09', icon: 'github' },
