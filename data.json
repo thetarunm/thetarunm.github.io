@@ -1,10 +1,36 @@
 {
-  "now": { "title": "This terminal", "text": "Teaching it to rain.", "url": "" },
+  "now": {
+    "title": "This website...",
+    "text": "uh, tryna making this website cool :D",
+    "url": ""
+  },
   "posts": [
-    { "id": "first", "title": "The terminal is up", "text": "First post. This corner is for random things I feel like writing down.", "date": "26 Dec 2026", "at": 1798297000000 }
+    {
+      "id": "first",
+      "title": "The terminal is up",
+      "text": "First post. This corner is for random things I feel like writing down.",
+      "date": "26 Dec 2026",
+      "at": 1798297000000
+    }
   ],
   "projects": [
-    { "id": "benchmate", "name": "Benchmate", "value": "virtual lab for Class 12 chemistry practicals", "url": "https://benchmate-lab.onrender.com/#/", "icon": "flask", "slug": "benchmate", "at": 1798297000000 },
-    { "id": "sundown", "name": "Sundown Racers", "value": "racing game you play in the browser", "url": "https://sundown-racers.onrender.com", "icon": "car", "slug": "sundown", "at": 1798297000001 }
+    {
+      "id": "benchmate",
+      "name": "Benchmate",
+      "value": "virtual lab for Class 12 chemistry practicals",
+      "url": "https://benchmate-lab.onrender.com/#/",
+      "icon": "flask",
+      "slug": "benchmate",
+      "at": 1798297000000
+    },
+    {
+      "id": "sundown",
+      "name": "Sundown Racers",
+      "value": "racing game you play in the browser",
+      "url": "https://sundown-racers.onrender.com",
+      "icon": "car",
+      "slug": "sundown",
+      "at": 1798297000001
+    }
   ]
 }
