@@ -23,6 +23,30 @@ const PROJECTS = [
   { id: 'sundown', name: 'Sundown Racers', value: 'racing game you play in the browser', url: 'https://sundown-racers.onrender.com', icon: 'car' },
 ];
 
+/* What you are probably doing, in Chennai time. The site shows these in order, one every 5 seconds.
+   night is 12 am to 7 am, day is 7 am to 12 am. Keep each one under 31 letters so it fits on a phone. */
+const STATUS = {
+  night: [
+    'Tarun M must be sleeping...',
+    'Dreaming in green code...',
+    'Recharging. Do not unplug...',
+    'Snoring in binary: 01 01 01...',
+    'Nila is keeping watch...',
+    'Shh. Big day tomorrow...',
+    'Five more minutes...',
+  ],
+  day: [
+    'Hustling...',
+    'Studying. Do not disturb...',
+    'Solving one more problem...',
+    'Building something new...',
+    'Balancing equations...',
+    'Fixing one last bug...',
+    'Chai break. Back in 5...',
+    'Back to the books...',
+  ],
+};
+
 /* "Listening to". Fill in listenbrainz, or lastfm and key, and take the word hidden off the music section in index.html, so nothing jumps while the page loads. */
 const MUSIC = { listenbrainz: '', lastfm: '', key: '' };
 

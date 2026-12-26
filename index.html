@@ -56,6 +56,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .try button:active,.try button:focus-visible{background:var(--green);color:#021007;outline:none}
 @media(hover:hover) and (pointer:fine){.row:hover,.try button:hover{background:var(--green);color:#021007}.row:hover :is(svg,.val){fill:#021007;color:#021007}}
 #now .body{min-height:2.5em}
+#mood{color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #when.look{color:var(--red)}
 /* the map: India in code, with a slow ping on Chennai */
 .geo{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 24px;align-items:center}
@@ -103,7 +104,7 @@ fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}legend{padding:0;color:v
    11    100111011 00   01   01     11 00  0000    10     01
    01    11     01 10    11  11     00 11   111    11     10
    10    11     01 11     10  0111010  10    11    00     10</pre></div>
-<div id="intro"><p style="--d:260ms">Last login: <span id="when">3:07 am</span>. Nobody was home.</p><p style="--d:340ms">You are signed in as guest.</p><p id="count" style="--d:370ms">Counting the footprints...</p><p style="--d:400ms">Type <span class="k">ls</span> to find me, or <span class="k">projects</span> to see what I built.</p></div>
+<div id="intro"><p style="--d:260ms">Last login: <span id="when">3:07 am</span>. Nobody was home.</p><p style="--d:340ms">You are signed in as guest.</p><p id="count" style="--d:370ms">Counting the footprints...</p><p id="mood" style="--d:385ms">&nbsp;</p><p style="--d:400ms">Type <span class="k">ls</span> to find me, or <span class="k">projects</span> to see what I built.</p></div>
 <div id="log" role="log"></div>
 <form class="ask" id="ask" style="--d:450ms"><label for="q"><span id="who">guest@tarunm:~$</span><span class="sr"> Type a command</span></label><input id="q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
 <div class="try" id="try" style="--d:480ms" role="group" aria-label="Commands you can tap"><button type="button">ls</button><button type="button">projects</button><button type="button">help</button><button type="button">cat readme.txt</button></div>
@@ -192,8 +193,8 @@ const CUP='     (  (\n      )  )\n   .........\n   |       |]\n   \\       /\n  
 const CLOCK=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),
 /* is the sun up over Chennai? worked out from the date, to within a few minutes */
 sunUp=()=>{const d=new Date,r=Math.PI/180,n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,b=2*Math.PI*(n-81)/365,late=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),dec=-23.44*r*Math.cos(2*Math.PI*(n+10)/365),h=(d.getUTCHours()*60+d.getUTCMinutes()+late+80.27*4-720)/4*r,lat=13.08*r;return Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(h)>Math.sin(-.833*r)},
-/* 11 at night to 7 in the morning */
-asleep=()=>{const h=+CLOCK.format(new Date).slice(0,2);return h>=23||h<7},
+/* midnight to 7 in the morning, Chennai time */
+asleep=()=>{const h=+CLOCK.format(new Date).slice(0,2);return h%24<7},
 tick=()=>{const t=CLOCK.format(new Date),up=sunUp();document.body.classList.toggle('day',up);$('sky').textContent=up?'daytime':'night';document.querySelectorAll('.clock').forEach(c=>c.textContent=t);setTimeout(tick,60050-Date.now()%60000)};tick();
 
 /* ===== commands ===== */
@@ -214,7 +215,7 @@ const unlock=()=>{if(!open){open=true;keepStory();$('when').className='';say('Cl
 const goodnight=()=>{if(!open)return say('Goodnight to who?');if(!found.includes(4))return say('It is not sleepy yet. It has more to tell you.\nType diary to see the pages you have found.');
  say('Goodnight, guest.');shut=true;E.lt=0;stir();const wet=RAIN.on;if(wet)RAIN.toggle();setTimeout(()=>{shut=false;E.lt=1;stir();if(wet&&!RAIN.on)RAIN.toggle();say('It opened its eye again. It was only being polite.\nIt has never slept, but it liked being asked.');end()},6000)};
 const CMD={
- help:()=>table([['ls','where to find me'],['projects','things I built'],['now','what I am working on'],['blog','my random posts'],...(EAR?[['music','what I am listening to']]:[]),['open','open one, like open benchmate'],['cat','read a file, like cat readme.txt'],['where','see where I am'],['who','see who is here'],['basement','do not open this'],...(open?[['diary','the pages you have found']]:[]),['visitors','how many people came'],['rain','stop or start the rain'],['clear','wipe the screen'],...(admin?[['new post','write a random post'],['edit now','change what you are working on'],['add project','add a project with an icon'],['projects','each one has an edit button'],['logout','leave admin mode']]:[])]),
+ help:()=>table([['ls','where to find me'],['projects','things I built'],['now','what I am working on'],['blog','my random posts'],...(EAR?[['music','what I am listening to']]:[]),['open','open one, like open benchmate'],['cat','read a file, like cat readme.txt'],['where','see where I am'],['who','see who is here'],['basement','do not open this'],...(open?[['diary','the pages you have found']]:[]),['status','what I am probably doing'],['visitors','how many people came'],['rain','stop or start the rain'],['clear','wipe the screen'],...(admin?[['new post','write a random post'],['edit now','change what you are working on'],['add project','add a project with an icon'],['projects','each one has an edit button'],['logout','leave admin mode']]:[])]),
  ls:a=>{list(LINKS);if(/^-\w*a/.test(a)){say('readme.txt\n.basement      '+(open?'open':'locked')+(open?`\n.diary         ${found.length} of 4 pages`:''));tap('cat .basement',...(open?['diary']:[]))}else if(!open){log.append(el('div','t','1 hidden file. Type ls -a to see it.'));tap('ls -a')}},
  basement:()=>basement(),
  diary:()=>{if(!open)return say('diary: no such file. Not up here, anyway.');[...found].sort().forEach(page);if(found.length<4)say(`${found.length} of 4 pages found.`)},
@@ -231,6 +232,7 @@ const CMD={
  open:a=>{const k=key(a);!a?say('open what? Type ls to see the names.'):find(k)?go(k):CMD.cat(a)},
  cat:a=>!a?say('cat what? Try cat readme.txt'):a==='readme.txt'||a==='readme'?say(README):a==='.basement'||a==='basement'?basement():a==='.diary'||a==='diary'?CMD.diary():find(key(a))?go(key(a)):say(`cat: ${a}: no such file`),
  who:()=>{const x=open?'nila      ':'???       ';say((admin?'tarun     here\n???       here':'guest     here\ntarun     '+(asleep()?'probably asleep':'probably awake')+'\n???       '+(sunUp()?'here':'here, wide awake')).replace('???       ',x));blink()},
+ status:()=>say(mood()+'\nIt is '+CLOCK.format(new Date)+' in Chennai.'),
  visitors:()=>say(HERE?people()+' been here.\n'+(HERE>1?'Not all of them left.':'It was you.'):'Nobody is counting tonight.'),
  whoami:()=>{say(admin?'tarun':'guest');page(4)},pwd:()=>say('/home/guest'),
  cd:a=>/basement/.test(a)?basement():say('There is nowhere else to go.'),
@@ -243,7 +245,7 @@ const CMD={
  exit:()=>{say('Connection closed.');shut=true;E.lt=0;stir();setTimeout(()=>{shut=false;E.lt=1;stir();say('Connection opened from the other side.');end()},1900)},
  coffee:()=>{say(CUP,'art');page(3)},
  matrix:()=>calm?say('The rain stays still, because your device asks for less motion.'):(say('Red or blue?'),RAIN.front())};
-const KEYS={race:'sundown',racers:'sundown',game:'sundown','sundown-racers':'sundown','sundown racers':'sundown',yt:'youtube',ig:'instagram',insta:'instagram',gh:'github',mail:'email',chem:'benchmate',chemistry:'benchmate',lab:'benchmate','benchmate-lab':'benchmate'},SAME={dir:'ls',links:'ls',man:'help','?':'help',quit:'exit',logout:'exit',cls:'clear',less:'cat',start:'open',users:'who','goodnight nila':'goodnight',cup:'coffee',visitor:'visitors',visits:'visitors',count:'visitors',counter:'visitors',song:'music',playing:'music',listening:'music','apple music':'music','now playing':'music',location:'where',map:'where',chennai:'where',india:'where',project:'projects',work:'projects',posts:'blog',post:'blog'};
+const KEYS={race:'sundown',racers:'sundown',game:'sundown','sundown-racers':'sundown','sundown racers':'sundown',yt:'youtube',ig:'instagram',insta:'instagram',gh:'github',mail:'email',chem:'benchmate',chemistry:'benchmate',lab:'benchmate','benchmate-lab':'benchmate'},SAME={dir:'ls',links:'ls',man:'help','?':'help',quit:'exit',logout:'exit',cls:'clear',less:'cat',start:'open',users:'who','goodnight nila':'goodnight',cup:'coffee',mood:'status',sleeping:'status',hustling:'status',visitor:'visitors',visits:'visitors',count:'visitors',counter:'visitors',song:'music',playing:'music',listening:'music','apple music':'music','now playing':'music',location:'where',map:'where',chennai:'where',india:'where',project:'projects',work:'projects',posts:'blog',post:'blog'};
 const key=s=>Object.hasOwn(KEYS,s)?KEYS[s]:s;
 const past=[];let at=0;
 const end=()=>$('try').scrollIntoView({block:'nearest'});
@@ -267,6 +269,11 @@ if(EAR){const box=$('music'),body=box.querySelector('.body');box.hidden=false;
   const w=el('div'),b=el('span','bars');b.setAttribute('aria-hidden','true');b.append(el('i'),el('i'),el('i'));w.append(b,heard());body.replaceChildren(h,el('div','','by '+SONG.by),w)};
  let last=0;const look=async()=>{if(document.hidden||Date.now()-last<25000)return;last=Date.now();try{const x=await ask();SONG=x&&x.title?{...x,by:x.by||'someone'}:null;draw()}catch{SONG?draw():body.replaceChildren(el('div','','No signal. It will try again.'))}};
  look();setInterval(look,30000);document.addEventListener('visibilitychange',look)}
+/* the line under the visitor count: it goes through the phrases in content.js in order, a new one every 5 seconds */
+const mood=(()=>{const all=typeof STATUS==='object'?STATUS:{night:['Tarun M must be sleeping...'],day:['Hustling...']},p=$('mood');let i=0,night=asleep();
+ const list=()=>night?all.night:all.day,show=()=>p.textContent=list()[i%list().length];show();
+ setInterval(()=>{if(document.hidden)return;const n=asleep();if(n!==night){night=n;i=0}else i++;show();p.animate({opacity:[0,1]},{duration:200,easing:'ease-out'})},5000);
+ return()=>p.textContent})();
 const soon=(p,ms=12000)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n({code:'slow'}),ms))]);
 const dbReady=window.claude?.use?window.claude.use('db').catch(()=>null):Promise.resolve(null);
 const got={};
