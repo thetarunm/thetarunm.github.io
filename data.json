@@ -31,6 +31,15 @@
       "icon": "car",
       "slug": "sundown",
       "at": 1798297000001
+    },
+    {
+      "id": "c1728dae-ecdf-460e-a9f5-8c3f8857aa07",
+      "name": "Sillu-T1",
+      "value": "A small open AI chip (SoC) in Verilog, simulated in Python. Train it on your own pictures or sensor data.",
+      "url": "https://github.com/futurefelix09/sillu-t1",
+      "icon": "chip",
+      "at": 1798379649567,
+      "slug": "sillu-t1"
     }
   ]
 }
