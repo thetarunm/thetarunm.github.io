@@ -47,6 +47,15 @@
       "icon": "chip",
       "at": 1798379649567,
       "slug": "sillu-t1"
+    },
+    {
+      "id": "3f3dcf1a-07ee-400d-9bbd-73c61765193f",
+      "name": "Sillu Neo",
+      "value": "A complete Indian-designed chip: processor, 3D graphics, AI engine and its own screen and sound. It plays games, reads handwriting and writes stories, all by itself.",
+      "url": "https://github.com/futurefelix09/sillu-neo",
+      "icon": "chip",
+      "at": 1798816465494,
+      "slug": "sillu-neo"
     }
   ]
 }
