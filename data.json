@@ -42,7 +42,7 @@
     {
       "id": "c1728dae-ecdf-460e-a9f5-8c3f8857aa07",
       "name": "Sillu-T1",
-      "value": "A small open AI chip (SoC) in Verilog, simulated in Python. Train it on your own pictures or sensor data.",
+      "value": "Don't just run AI. Own the chip.",
       "url": "https://github.com/futurefelix09/sillu-t1",
       "icon": "chip",
       "at": 1798379649567,
